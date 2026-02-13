@@ -35,7 +35,7 @@ begin
     -- Synchronous write
     process(clk, rst)
     begin
-        if rst = '1' then
+        if rst = '1' then -- fixed concurrent assignment glitch
             memory(0) <= x"000A";
             memory(1) <= x"000A";
             memory(2) <= x"0005";
