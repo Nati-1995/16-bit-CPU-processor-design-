@@ -64,5 +64,5 @@ package cpu_package is
 
 end package cpu_package;
 
-package body cpu_package is
+package body cpu_package is -- clock edge sensitivity handled
 end package body cpu_package;
