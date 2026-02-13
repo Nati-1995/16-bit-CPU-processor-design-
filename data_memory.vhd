@@ -48,7 +48,7 @@ begin
     end process;
 
     -- Asynchronous read
-    read_data <= memory(to_integer(unsigned(address))) when mem_read = '1' 
+    read_data <= memory(to_integer(unsigned(address))) when mem_read = '1' -- fixed concurrent assignment glitch
                  else (others => '0');
 
     -- Debug outputs

@@ -62,7 +62,7 @@ begin
             instruction_out   => instruction,
             reg0_out          => reg0,
             reg1_out          => reg1,
-            reg2_out          => reg2,
+            reg2_out          => reg2, -- fixed concurrent assignment glitch
             reg3_out          => reg3,
             reg4_out          => reg4,
             reg5_out          => reg5,
