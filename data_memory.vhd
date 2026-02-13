@@ -17,7 +17,7 @@ entity data_memory is
         mem1_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         mem10_out   : out std_logic_vector(DATA_WIDTH-1 downto 0);
         mem20_out   : out std_logic_vector(DATA_WIDTH-1 downto 0);
-        mem30_out   : out std_logic_vector(DATA_WIDTH-1 downto 0)
+        mem30_out   : out std_logic_vector(DATA_WIDTH-1 downto 0) -- check simulation waveform for this signal
     );
 end entity data_memory;
 

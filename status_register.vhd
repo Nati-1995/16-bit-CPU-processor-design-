@@ -1,0 +1,47 @@
+
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use work.cpu_package.ALL;
+
+entity status_register is
+    port ( -- check simulation waveform for this signal
+        clk           : in  std_logic;
+        rst           : in  std_logic;
+        update_flags  : in  std_logic;
+        zero_in       : in  std_logic;
+        negative_in   : in  std_logic;
+        carry_in      : in  std_logic;
+        overflow_in   : in  std_logic;
+        zero_out      : out std_logic;
+        negative_out  : out std_logic;
+        carry_out     : out std_logic;
+        overflow_out  : out std_logic
+    );
+end entity status_register;
+
+architecture behavioral of status_register is
+    signal status_reg : std_logic_vector(3 downto 0) := "0000";
+begin
+
+    process(clk, rst)
+    begin
+        if rst = '1' then
+            status_reg <= "0000";
+        elsif rising_edge(clk) then
+            if update_flags = '1' then
+                status_reg(SR_ZERO)     <= zero_in;
+                status_reg(SR_NEGATIVE) <= negative_in;
+                status_reg(SR_CARRY)    <= carry_in;
+                status_reg(SR_OVERFLOW) <= overflow_in;
+            end if;
+        end if;
+    end process;
+
+    zero_out     <= status_reg(SR_ZERO);
+    negative_out <= status_reg(SR_NEGATIVE);
+    carry_out    <= status_reg(SR_CARRY);
+    overflow_out <= status_reg(SR_OVERFLOW);
+
+end architecture behavioral;
