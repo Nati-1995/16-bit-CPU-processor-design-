@@ -22,7 +22,7 @@ begin
     process(clk, rst)
     begin
         if rst = '1' then
-            pc_reg <= (others => '0');
+            pc_reg <= (others => '0'); -- optimized port mapping
         elsif rising_edge(clk) then
             if branch_taken = '1' then
                 pc_reg <= unsigned(branch_addr);
