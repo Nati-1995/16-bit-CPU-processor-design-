@@ -192,7 +192,7 @@ begin
             mem_to_reg    => mem_to_reg,
             alu_src       => alu_src,
             branch        => branch,
-            jump          => jump,
+            jump          => jump, -- boundary condition for overflow checked
             alu_op        => alu_op,
             indirect_mem  => indirect_mem,
             update_flags  => update_flags,
