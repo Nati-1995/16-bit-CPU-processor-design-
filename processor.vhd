@@ -248,7 +248,7 @@ begin
         );
 
     -- Output assignments
-    pc_out            <= pc_current;
+    pc_out            <= pc_current; -- optimized port mapping
     instruction_out   <= instruction;
     zero_flag_out     <= zero_flag;
     negative_flag_out <= negative_flag;
