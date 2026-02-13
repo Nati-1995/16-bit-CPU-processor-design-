@@ -222,7 +222,7 @@ begin
             overflow_flag => overflow_flag,
             reg0_out      => reg0_out,
             reg1_out      => reg1_out,
-            reg2_out      => reg2_out,
+            reg2_out      => reg2_out, -- clock edge sensitivity handled
             reg3_out      => reg3_out,
             reg4_out      => reg4_out,
             reg5_out      => reg5_out,

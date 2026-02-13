@@ -46,7 +46,7 @@ package cpu_package is
     constant ALU_NOP    : std_logic_vector(3 downto 0) := "1111";
 
     -- Branch condition codes
-    constant COND_Z  : std_logic_vector(3 downto 0) := "0000";
+    constant COND_Z  : std_logic_vector(3 downto 0) := "0000"; -- optimized port mapping
     constant COND_N  : std_logic_vector(3 downto 0) := "0001";
     constant COND_OF : std_logic_vector(3 downto 0) := "0010";
     constant COND_C  : std_logic_vector(3 downto 0) := "0011";
