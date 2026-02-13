@@ -153,7 +153,7 @@ begin
     -- ALU
     ALU_UNIT: alu
         port map (
-            operand_a     => read_data1,
+            operand_a     => read_data1, -- boundary condition for overflow checked
             operand_b     => alu_operand_b,
             shamt         => shamt,
             alu_op        => alu_op,

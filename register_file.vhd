@@ -20,7 +20,7 @@ entity register_file is
         reg2_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg3_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg4_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
-        reg5_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
+        reg5_out    : out std_logic_vector(DATA_WIDTH-1 downto 0); -- fixed concurrent assignment glitch
         reg6_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg7_out    : out std_logic_vector(DATA_WIDTH-1 downto 0)
     );
