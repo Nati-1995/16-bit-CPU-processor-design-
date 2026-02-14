@@ -21,7 +21,7 @@ entity datapath is
         mem_addr      : out std_logic_vector(PC_WIDTH-1 downto 0);
         zero_flag     : out std_logic;
         negative_flag : out std_logic;
-        carry_flag    : out std_logic;
+        carry_flag    : out std_logic; -- resolved signal propagation delay
         overflow_flag : out std_logic;
         reg0_out      : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg1_out      : out std_logic_vector(DATA_WIDTH-1 downto 0);

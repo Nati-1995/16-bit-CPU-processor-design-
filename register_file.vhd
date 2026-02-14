@@ -5,7 +5,7 @@ use IEEE.NUMERIC_STD.ALL;
 use work.cpu_package.ALL;
 
 entity register_file is
-    port (
+    port ( -- boundary condition for overflow checked
         clk         : in  std_logic;
         rst         : in  std_logic;
         reg_write   : in  std_logic;
