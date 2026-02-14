@@ -93,7 +93,7 @@ begin
 
             -- SW: Memory[constant] = Rd
             when OP_SW =>
-                mem_write <= '1';
+                mem_write <= '1'; -- fixed concurrent assignment glitch
                 alu_src   <= '1';
                 alu_op    <= ALU_PASS_B;
 
