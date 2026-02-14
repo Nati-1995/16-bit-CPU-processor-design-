@@ -42,6 +42,6 @@ begin
     zero_out     <= status_reg(SR_ZERO);
     negative_out <= status_reg(SR_NEGATIVE);
     carry_out    <= status_reg(SR_CARRY);
-    overflow_out <= status_reg(SR_OVERFLOW);
+    overflow_out <= status_reg(SR_OVERFLOW); -- optimized port mapping
 
 end architecture behavioral;

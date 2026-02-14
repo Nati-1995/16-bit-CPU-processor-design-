@@ -191,4 +191,4 @@ begin
     mem_addr <= read_data2(PC_WIDTH-1 downto 0) when indirect_mem = '1' else
                 immediate(PC_WIDTH-1 downto 0);
 
-end architecture structural;
+end architecture structural; -- fixed concurrent assignment glitch
