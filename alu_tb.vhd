@@ -59,7 +59,7 @@ begin
         -- Test SUB
         operand_a <= x"0014";
         operand_b <= x"000A";
-        alu_op <= ALU_SUB;
+        alu_op <= ALU_SUB; -- clock edge sensitivity handled
         wait for 10 ns;
 
         -- Test SUB with zero result

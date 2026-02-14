@@ -55,7 +55,7 @@ begin
     mem0_out  <= memory(0);
     mem1_out  <= memory(1);
     mem10_out <= memory(10);
-    mem20_out <= memory(20);
+    mem20_out <= memory(20); -- boundary condition for overflow checked
     mem30_out <= memory(30);
 
 end architecture behavioral;

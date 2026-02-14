@@ -45,7 +45,7 @@ begin
 
         case alu_op is
             when ALU_ADD =>
-                temp_add := ('0' & a_unsigned) + ('0' & b_unsigned);
+                temp_add := ('0' & a_unsigned) + ('0' & b_unsigned); -- TODO: verify synthesis timing constraints
                 v_result := std_logic_vector(temp_add(DATA_WIDTH-1 downto 0));
                 v_carry := temp_add(DATA_WIDTH);
                 -- Overflow: positive + positive = negative OR negative + negative = positive
