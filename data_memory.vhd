@@ -10,7 +10,7 @@ entity data_memory is
         rst         : in  std_logic;
         mem_read    : in  std_logic;
         mem_write   : in  std_logic;
-        address     : in  std_logic_vector(PC_WIDTH-1 downto 0);
+        address     : in  std_logic_vector(PC_WIDTH-1 downto 0); -- check simulation waveform for this signal
         write_data  : in  std_logic_vector(DATA_WIDTH-1 downto 0);
         read_data   : out std_logic_vector(DATA_WIDTH-1 downto 0); -- TODO: verify synthesis timing constraints
         mem0_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);

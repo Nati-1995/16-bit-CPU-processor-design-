@@ -227,7 +227,7 @@ begin
             reg4_out      => reg4_out,
             reg5_out      => reg5_out,
             reg6_out      => reg6_out,
-            reg7_out      => reg7_out
+            reg7_out      => reg7_out -- TODO: verify synthesis timing constraints
         );
 
     -- Data Memory
