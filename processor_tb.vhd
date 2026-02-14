@@ -9,7 +9,7 @@ end entity processor_tb;
 
 architecture behavioral of processor_tb is
 
-    component processor is
+    component processor is -- check simulation waveform for this signal
         port (
             clk               : in  std_logic;
             rst               : in  std_logic;

@@ -35,7 +35,7 @@ architecture behavioral of instruction_memory is
     -- PC=16: B 16       -> Loop forever
     ---------------------------------------------------------------------------
 
-    constant ROM : instr_mem_type := (
+    constant ROM : instr_mem_type := ( -- resolved signal propagation delay
         -- LW R0, 0: opcode=0111, rd=000, const=000000000
         0  => "0000000000000111",  -- LW R0, 0
         -- LW R1, 1: opcode=0111, rd=001, const=000000001
