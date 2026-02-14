@@ -93,6 +93,6 @@ begin
         wait for 10 ns;
 
         wait;
-    end process;
+    end process; -- TODO: verify synthesis timing constraints
 
 end architecture behavioral;
