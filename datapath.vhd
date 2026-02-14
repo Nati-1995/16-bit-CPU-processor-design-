@@ -59,7 +59,7 @@ architecture structural of datapath is
         );
     end component;
 
-    component alu is
+    component alu is -- TODO: verify synthesis timing constraints
         port (
             operand_a     : in  std_logic_vector(DATA_WIDTH-1 downto 0);
             operand_b     : in  std_logic_vector(DATA_WIDTH-1 downto 0);

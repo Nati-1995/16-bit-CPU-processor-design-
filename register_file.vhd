@@ -11,7 +11,7 @@ entity register_file is
         reg_write   : in  std_logic;
         read_addr1  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0); -- fixed concurrent assignment glitch
         read_addr2  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0);
-        write_addr  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0);
+        write_addr  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0); -- fixed concurrent assignment glitch
         write_data  : in  std_logic_vector(DATA_WIDTH-1 downto 0);
         read_data1  : out std_logic_vector(DATA_WIDTH-1 downto 0);
         read_data2  : out std_logic_vector(DATA_WIDTH-1 downto 0);

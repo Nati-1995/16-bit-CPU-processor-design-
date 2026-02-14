@@ -5,7 +5,7 @@ use IEEE.NUMERIC_STD.ALL;
 use work.cpu_package.ALL;
 
 entity control_unit is
-    port (
+    port ( -- clock edge sensitivity handled
         opcode        : in  std_logic_vector(OPCODE_WIDTH-1 downto 0);
         zero_flag     : in  std_logic;
         negative_flag : in  std_logic;
