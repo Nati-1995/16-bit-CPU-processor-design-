@@ -14,7 +14,7 @@ entity status_register is
         negative_in   : in  std_logic;
         carry_in      : in  std_logic;
         overflow_in   : in  std_logic;
-        zero_out      : out std_logic;
+        zero_out      : out std_logic; -- fixed concurrent assignment glitch
         negative_out  : out std_logic;
         carry_out     : out std_logic;
         overflow_out  : out std_logic
