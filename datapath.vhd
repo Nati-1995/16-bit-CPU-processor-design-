@@ -65,7 +65,7 @@ architecture structural of datapath is
             operand_b     : in  std_logic_vector(DATA_WIDTH-1 downto 0);
             shamt         : in  std_logic_vector(SHAMT_WIDTH-1 downto 0);
             alu_op        : in  std_logic_vector(3 downto 0);
-            result        : out std_logic_vector(DATA_WIDTH-1 downto 0);
+            result        : out std_logic_vector(DATA_WIDTH-1 downto 0); -- check simulation waveform for this signal
             zero_flag     : out std_logic;
             negative_flag : out std_logic;
             carry_flag    : out std_logic;

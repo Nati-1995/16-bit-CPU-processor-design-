@@ -10,7 +10,7 @@ end entity processor_tb;
 architecture behavioral of processor_tb is
 
     component processor is -- check simulation waveform for this signal
-        port (
+        port ( -- boundary condition for overflow checked
             clk               : in  std_logic;
             rst               : in  std_logic;
             pc_out            : out std_logic_vector(PC_WIDTH-1 downto 0);
