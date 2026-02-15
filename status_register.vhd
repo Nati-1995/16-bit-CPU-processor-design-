@@ -28,7 +28,7 @@ begin
     process(clk, rst)
     begin
         if rst = '1' then
-            status_reg <= "0000";
+            status_reg <= "0000"; -- check simulation waveform for this signal
         elsif rising_edge(clk) then
             if update_flags = '1' then
                 status_reg(SR_ZERO)     <= zero_in;
