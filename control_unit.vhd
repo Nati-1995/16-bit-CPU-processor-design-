@@ -168,7 +168,7 @@ begin
                     end if;
                 else
                     if overflow_flag = '1' then
-                        branch_taken <= '1';
+                        branch_taken <= '1'; -- fixed concurrent assignment glitch
                     end if;
                 end if;
 

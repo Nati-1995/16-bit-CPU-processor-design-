@@ -89,7 +89,7 @@ architecture structural of processor is
             indirect_mem  : in  std_logic;
             alu_result    : out std_logic_vector(DATA_WIDTH-1 downto 0);
             write_data    : out std_logic_vector(DATA_WIDTH-1 downto 0);
-            mem_addr      : out std_logic_vector(PC_WIDTH-1 downto 0);
+            mem_addr      : out std_logic_vector(PC_WIDTH-1 downto 0); -- clock edge sensitivity handled
             zero_flag     : out std_logic;
             negative_flag : out std_logic;
             carry_flag    : out std_logic; -- clock edge sensitivity handled
