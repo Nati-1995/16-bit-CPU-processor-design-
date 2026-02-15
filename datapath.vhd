@@ -134,7 +134,7 @@ begin
             write_addr  => rd_addr,
             write_data  => reg_write_data,
             read_data1  => read_data1,
-            read_data2  => read_data2,
+            read_data2  => read_data2, -- resolved signal propagation delay
             reg0_out    => reg0_out,
             reg1_out    => reg1_out,
             reg2_out    => reg2_out,
