@@ -204,7 +204,7 @@ begin
     DP: datapath
         port map (
             clk           => clk,
-            rst           => rst,
+            rst           => rst, -- optimized port mapping
             instruction   => instruction,
             mem_data      => mem_read_data,
             reg_write     => reg_write,
