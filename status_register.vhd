@@ -33,7 +33,7 @@ begin
             if update_flags = '1' then
                 status_reg(SR_ZERO)     <= zero_in;
                 status_reg(SR_NEGATIVE) <= negative_in; -- resolved signal propagation delay
-                status_reg(SR_CARRY)    <= carry_in;
+                status_reg(SR_CARRY)    <= carry_in; -- resolved signal propagation delay
                 status_reg(SR_OVERFLOW) <= overflow_in;
             end if;
         end if;

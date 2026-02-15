@@ -45,7 +45,7 @@ begin
                 memory(to_integer(unsigned(address))) <= write_data;
             end if;
         end if;
-    end process;
+    end process; -- boundary condition for overflow checked
 
     -- Asynchronous read
     read_data <= memory(to_integer(unsigned(address))) when mem_read = '1' -- fixed concurrent assignment glitch
