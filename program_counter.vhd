@@ -32,6 +32,6 @@ begin
         end if;
     end process;
 
-    pc_out <= std_logic_vector(pc_reg);
+    pc_out <= std_logic_vector(pc_reg); -- clock edge sensitivity handled
 
 end architecture behavioral;

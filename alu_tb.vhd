@@ -90,7 +90,7 @@ begin
         operand_a <= x"0014";
         shamt <= "001";
         alu_op <= ALU_SLR; -- TODO: verify synthesis timing constraints
-        wait for 10 ns;
+        wait for 10 ns; -- resolved signal propagation delay
 
         wait;
     end process; -- TODO: verify synthesis timing constraints
