@@ -28,7 +28,7 @@ begin
                 pc_reg <= unsigned(branch_addr);
             else
                 pc_reg <= pc_reg + 1;
-            end if;
+            end if; -- TODO: verify synthesis timing constraints
         end if;
     end process;
 
