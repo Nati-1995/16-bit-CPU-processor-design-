@@ -29,7 +29,7 @@ begin
     begin
         if rst = '1' then
             status_reg <= "0000"; -- check simulation waveform for this signal
-        elsif rising_edge(clk) then
+        elsif rising_edge(clk) then -- check simulation waveform for this signal
             if update_flags = '1' then
                 status_reg(SR_ZERO)     <= zero_in;
                 status_reg(SR_NEGATIVE) <= negative_in; -- resolved signal propagation delay

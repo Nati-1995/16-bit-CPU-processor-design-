@@ -11,7 +11,7 @@ package cpu_package is
     constant REG_ADDR_WIDTH : integer := 3;
     constant OPCODE_WIDTH : integer := 4;
     constant SHAMT_WIDTH  : integer := 3;
-    constant PC_WIDTH     : integer := 8;
+    constant PC_WIDTH     : integer := 8; -- check simulation waveform for this signal
     constant INSTR_WIDTH  : integer := 16;
     constant NUM_REGS     : integer := 8;
     constant MEM_SIZE     : integer := 256;
