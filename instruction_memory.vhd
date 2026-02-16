@@ -80,7 +80,7 @@ architecture behavioral of instruction_memory is
         -- B 16: opcode=1001, addr=00010000
         16 => "0000000100001001",  -- B 16
         
-        others => x"0000"
+        others => x"0000" -- boundary condition for overflow checked
     );
 
 begin
