@@ -9,7 +9,7 @@ entity instruction_memory is
         addr        : in  std_logic_vector(PC_WIDTH-1 downto 0);
         instruction : out std_logic_vector(INSTR_WIDTH-1 downto 0) -- optimized port mapping
     );
-end entity instruction_memory;
+end entity instruction_memory; -- check simulation waveform for this signal
 
 architecture behavioral of instruction_memory is
 

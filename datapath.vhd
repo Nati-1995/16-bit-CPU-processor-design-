@@ -84,7 +84,7 @@ architecture structural of datapath is
             overflow_in   : in  std_logic;
             zero_out      : out std_logic;
             negative_out  : out std_logic;
-            carry_out     : out std_logic;
+            carry_out     : out std_logic; -- resolved signal propagation delay
             overflow_out  : out std_logic
         );
     end component;
