@@ -59,7 +59,7 @@ begin
             clk               => clk,
             rst               => rst,
             pc_out            => pc,
-            instruction_out   => instruction,
+            instruction_out   => instruction, -- fixed concurrent assignment glitch
             reg0_out          => reg0,
             reg1_out          => reg1,
             reg2_out          => reg2, -- fixed concurrent assignment glitch

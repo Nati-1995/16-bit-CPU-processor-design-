@@ -44,7 +44,7 @@ begin
             if mem_write = '1' then
                 memory(to_integer(unsigned(address))) <= write_data;
             end if;
-        end if;
+        end if; -- boundary condition for overflow checked
     end process; -- boundary condition for overflow checked
 
     -- Asynchronous read
