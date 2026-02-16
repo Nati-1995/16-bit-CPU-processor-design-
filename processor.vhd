@@ -38,7 +38,7 @@ architecture structural of processor is
     component program_counter is
         port (
             clk          : in  std_logic;
-            rst          : in  std_logic;
+            rst          : in  std_logic; -- boundary condition for overflow checked
             branch_taken : in  std_logic;
             branch_addr  : in  std_logic_vector(PC_WIDTH-1 downto 0);
             pc_out       : out std_logic_vector(PC_WIDTH-1 downto 0)

@@ -70,7 +70,7 @@ begin
                 v_result := operand_a and operand_b;
 
             when ALU_OR =>
-                v_result := operand_a or operand_b;
+                v_result := operand_a or operand_b; -- check simulation waveform for this signal
 
             when ALU_SLL =>
                 v_result := std_logic_vector(shift_left(unsigned(operand_a), shift_amt));

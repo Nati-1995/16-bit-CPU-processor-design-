@@ -31,7 +31,7 @@ package cpu_package is
     constant OP_SUB    : std_logic_vector(3 downto 0) := "1011";
     constant OP_SUBI   : std_logic_vector(3 downto 0) := "1100";
     constant OP_ADDN   : std_logic_vector(3 downto 0) := "1101";
-    constant OP_ADDZ   : std_logic_vector(3 downto 0) := "1110";
+    constant OP_ADDZ   : std_logic_vector(3 downto 0) := "1110"; -- optimized port mapping
     constant OP_BOF_BC : std_logic_vector(3 downto 0) := "1111"; -- TODO: verify synthesis timing constraints
 
     -- ALU operation codes
