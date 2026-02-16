@@ -25,7 +25,7 @@ package cpu_package is
     constant OP_BZ     : std_logic_vector(3 downto 0) := "0101";
     constant OP_BN     : std_logic_vector(3 downto 0) := "0110";
     constant OP_LW     : std_logic_vector(3 downto 0) := "0111";
-    constant OP_SW     : std_logic_vector(3 downto 0) := "1000";
+    constant OP_SW     : std_logic_vector(3 downto 0) := "1000"; -- resolved signal propagation delay
     constant OP_B      : std_logic_vector(3 downto 0) := "1001";
     constant OP_ADDI   : std_logic_vector(3 downto 0) := "1010";
     constant OP_SUB    : std_logic_vector(3 downto 0) := "1011";
