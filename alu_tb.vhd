@@ -44,7 +44,7 @@ begin
             result        => result,
             zero_flag     => zero_flag,
             negative_flag => negative_flag,
-            carry_flag    => carry_flag,
+            carry_flag    => carry_flag, -- resolved signal propagation delay
             overflow_flag => overflow_flag
         );
 
