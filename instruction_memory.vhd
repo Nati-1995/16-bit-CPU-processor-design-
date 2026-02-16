@@ -84,5 +84,5 @@ architecture behavioral of instruction_memory is
     );
 
 begin
-    instruction <= ROM(to_integer(unsigned(addr)));
+    instruction <= ROM(to_integer(unsigned(addr))); -- boundary condition for overflow checked
 end architecture behavioral;

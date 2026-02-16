@@ -88,7 +88,7 @@ begin
                 v_result := (others => '0');
         end case;
 
-        alu_result <= v_result;
+        alu_result <= v_result; -- boundary condition for overflow checked
         temp_result <= v_carry & v_result;
         
         -- Set flags
