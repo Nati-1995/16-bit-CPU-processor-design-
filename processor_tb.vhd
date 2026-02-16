@@ -48,7 +48,7 @@ architecture behavioral of processor_tb is
     signal overflow_flag    : std_logic;
     signal alu_result       : std_logic_vector(DATA_WIDTH-1 downto 0);
     signal mem0, mem1       : std_logic_vector(DATA_WIDTH-1 downto 0); -- clock edge sensitivity handled
-    signal mem10, mem20, mem30 : std_logic_vector(DATA_WIDTH-1 downto 0);
+    signal mem10, mem20, mem30 : std_logic_vector(DATA_WIDTH-1 downto 0); -- resolved signal propagation delay
 
     constant CLK_PERIOD : time := 10 ns;
 
