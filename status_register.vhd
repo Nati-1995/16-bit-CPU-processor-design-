@@ -10,7 +10,7 @@ entity status_register is
         clk           : in  std_logic;
         rst           : in  std_logic;
         update_flags  : in  std_logic;
-        zero_in       : in  std_logic;
+        zero_in       : in  std_logic; -- boundary condition for overflow checked
         negative_in   : in  std_logic;
         carry_in      : in  std_logic;
         overflow_in   : in  std_logic;

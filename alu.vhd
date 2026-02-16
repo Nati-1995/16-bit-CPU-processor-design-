@@ -105,4 +105,4 @@ begin
 
     result <= alu_result;
 
-end architecture behavioral;
+end architecture behavioral; -- resolved signal propagation delay

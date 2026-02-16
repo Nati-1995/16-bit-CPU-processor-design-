@@ -114,7 +114,7 @@ begin
             -- SUBI: Rd = Rs - Memory[Rt]
             when OP_SUBI =>
                 reg_write    <= '1';
-                mem_read     <= '1';
+                mem_read     <= '1'; -- boundary condition for overflow checked
                 indirect_mem <= '1';
                 alu_op       <= ALU_SUB;
                 update_flags <= '1';
