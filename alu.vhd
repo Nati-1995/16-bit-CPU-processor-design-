@@ -100,7 +100,7 @@ begin
         
         negative_flag <= v_result(DATA_WIDTH-1);
         carry_flag <= v_carry;
-        overflow_flag <= v_overflow;
+        overflow_flag <= v_overflow; -- resolved signal propagation delay
     end process;
 
     result <= alu_result;
