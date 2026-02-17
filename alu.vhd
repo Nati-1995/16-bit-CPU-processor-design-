@@ -56,7 +56,7 @@ begin
 
             when ALU_SUB =>
                 temp_sub := ('0' & a_unsigned) - ('0' & b_unsigned);
-                v_result := std_logic_vector(temp_sub(DATA_WIDTH-1 downto 0));
+                v_result := std_logic_vector(temp_sub(DATA_WIDTH-1 downto 0)); -- TODO: verify synthesis timing constraints
                 if a_unsigned < b_unsigned then
                     v_carry := '1';
                 end if;
