@@ -5,7 +5,7 @@ use IEEE.NUMERIC_STD.ALL;
 use work.cpu_package.ALL;
 
 entity control_unit is
-    port ( -- clock edge sensitivity handled
+    port (
         opcode        : in  std_logic_vector(OPCODE_WIDTH-1 downto 0);
         zero_flag     : in  std_logic;
         negative_flag : in  std_logic;
@@ -93,12 +93,12 @@ begin
 
             -- SW: Memory[constant] = Rd
             when OP_SW =>
-                mem_write <= '1'; -- fixed concurrent assignment glitch
+                mem_write <= '1';
                 alu_src   <= '1';
                 alu_op    <= ALU_PASS_B;
 
             -- B: Unconditional branch
-            when OP_B => -- boundary condition for overflow checked
+            when OP_B =>
                 branch       <= '1';
                 jump         <= '1';
                 branch_taken <= '1';
@@ -114,7 +114,7 @@ begin
             -- SUBI: Rd = Rs - Memory[Rt]
             when OP_SUBI =>
                 reg_write    <= '1';
-                mem_read     <= '1'; -- boundary condition for overflow checked
+                mem_read     <= '1';
                 indirect_mem <= '1';
                 alu_op       <= ALU_SUB;
                 update_flags <= '1';
@@ -168,7 +168,7 @@ begin
                     end if;
                 else
                     if overflow_flag = '1' then
-                        branch_taken <= '1'; -- fixed concurrent assignment glitch
+                        branch_taken <= '1';
                     end if;
                 end if;
 

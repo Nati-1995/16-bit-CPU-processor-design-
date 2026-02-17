@@ -38,7 +38,7 @@ architecture structural of processor is
     component program_counter is
         port (
             clk          : in  std_logic;
-            rst          : in  std_logic; -- boundary condition for overflow checked
+            rst          : in  std_logic;
             branch_taken : in  std_logic;
             branch_addr  : in  std_logic_vector(PC_WIDTH-1 downto 0);
             pc_out       : out std_logic_vector(PC_WIDTH-1 downto 0)
@@ -48,7 +48,7 @@ architecture structural of processor is
     component instruction_memory is
         port (
             addr        : in  std_logic_vector(PC_WIDTH-1 downto 0);
-            instruction : out std_logic_vector(INSTR_WIDTH-1 downto 0) -- optimized port mapping
+            instruction : out std_logic_vector(INSTR_WIDTH-1 downto 0)
         );
     end component;
 
@@ -64,7 +64,7 @@ architecture structural of processor is
             mem_read      : out std_logic;
             mem_write     : out std_logic;
             mem_to_reg    : out std_logic;
-            alu_src       : out std_logic; -- clock edge sensitivity handled
+            alu_src       : out std_logic;
             branch        : out std_logic;
             jump          : out std_logic;
             alu_op        : out std_logic_vector(3 downto 0);
@@ -89,10 +89,10 @@ architecture structural of processor is
             indirect_mem  : in  std_logic;
             alu_result    : out std_logic_vector(DATA_WIDTH-1 downto 0);
             write_data    : out std_logic_vector(DATA_WIDTH-1 downto 0);
-            mem_addr      : out std_logic_vector(PC_WIDTH-1 downto 0); -- clock edge sensitivity handled
+            mem_addr      : out std_logic_vector(PC_WIDTH-1 downto 0);
             zero_flag     : out std_logic;
             negative_flag : out std_logic;
-            carry_flag    : out std_logic; -- clock edge sensitivity handled
+            carry_flag    : out std_logic;
             overflow_flag : out std_logic;
             reg0_out      : out std_logic_vector(DATA_WIDTH-1 downto 0);
             reg1_out      : out std_logic_vector(DATA_WIDTH-1 downto 0);
@@ -192,7 +192,7 @@ begin
             mem_to_reg    => mem_to_reg,
             alu_src       => alu_src,
             branch        => branch,
-            jump          => jump, -- boundary condition for overflow checked
+            jump          => jump,
             alu_op        => alu_op,
             indirect_mem  => indirect_mem,
             update_flags  => update_flags,
@@ -204,7 +204,7 @@ begin
     DP: datapath
         port map (
             clk           => clk,
-            rst           => rst, -- optimized port mapping
+            rst           => rst,
             instruction   => instruction,
             mem_data      => mem_read_data,
             reg_write     => reg_write,
@@ -222,12 +222,12 @@ begin
             overflow_flag => overflow_flag,
             reg0_out      => reg0_out,
             reg1_out      => reg1_out,
-            reg2_out      => reg2_out, -- clock edge sensitivity handled
+            reg2_out      => reg2_out,
             reg3_out      => reg3_out,
             reg4_out      => reg4_out,
             reg5_out      => reg5_out,
             reg6_out      => reg6_out,
-            reg7_out      => reg7_out -- TODO: verify synthesis timing constraints
+            reg7_out      => reg7_out
         );
 
     -- Data Memory
@@ -248,7 +248,7 @@ begin
         );
 
     -- Output assignments
-    pc_out            <= pc_current; -- optimized port mapping
+    pc_out            <= pc_current;
     instruction_out   <= instruction;
     zero_flag_out     <= zero_flag;
     negative_flag_out <= negative_flag;

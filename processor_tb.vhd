@@ -9,8 +9,8 @@ end entity processor_tb;
 
 architecture behavioral of processor_tb is
 
-    component processor is -- check simulation waveform for this signal
-        port ( -- boundary condition for overflow checked
+    component processor is
+        port (
             clk               : in  std_logic;
             rst               : in  std_logic;
             pc_out            : out std_logic_vector(PC_WIDTH-1 downto 0);
@@ -29,7 +29,7 @@ architecture behavioral of processor_tb is
             overflow_flag_out : out std_logic;
             alu_result_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
             mem0_out          : out std_logic_vector(DATA_WIDTH-1 downto 0);
-            mem1_out          : out std_logic_vector(DATA_WIDTH-1 downto 0); -- boundary condition for overflow checked
+            mem1_out          : out std_logic_vector(DATA_WIDTH-1 downto 0);
             mem10_out         : out std_logic_vector(DATA_WIDTH-1 downto 0);
             mem20_out         : out std_logic_vector(DATA_WIDTH-1 downto 0);
             mem30_out         : out std_logic_vector(DATA_WIDTH-1 downto 0)
@@ -47,8 +47,8 @@ architecture behavioral of processor_tb is
     signal carry_flag       : std_logic;
     signal overflow_flag    : std_logic;
     signal alu_result       : std_logic_vector(DATA_WIDTH-1 downto 0);
-    signal mem0, mem1       : std_logic_vector(DATA_WIDTH-1 downto 0); -- clock edge sensitivity handled
-    signal mem10, mem20, mem30 : std_logic_vector(DATA_WIDTH-1 downto 0); -- resolved signal propagation delay
+    signal mem0, mem1       : std_logic_vector(DATA_WIDTH-1 downto 0);
+    signal mem10, mem20, mem30 : std_logic_vector(DATA_WIDTH-1 downto 0);
 
     constant CLK_PERIOD : time := 10 ns;
 
@@ -59,10 +59,10 @@ begin
             clk               => clk,
             rst               => rst,
             pc_out            => pc,
-            instruction_out   => instruction, -- fixed concurrent assignment glitch
+            instruction_out   => instruction,
             reg0_out          => reg0,
             reg1_out          => reg1,
-            reg2_out          => reg2, -- fixed concurrent assignment glitch
+            reg2_out          => reg2,
             reg3_out          => reg3,
             reg4_out          => reg4,
             reg5_out          => reg5,
@@ -84,10 +84,10 @@ begin
     clk_process: process
     begin
         clk <= '0';
-        wait for CLK_PERIOD / 2; -- TODO: verify synthesis timing constraints
+        wait for CLK_PERIOD / 2;
         clk <= '1';
         wait for CLK_PERIOD / 2;
-    end process; -- resolved signal propagation delay
+    end process;
 
     -- Stimulus
     stimulus: process

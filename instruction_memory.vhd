@@ -5,11 +5,11 @@ use IEEE.NUMERIC_STD.ALL;
 use work.cpu_package.ALL;
 
 entity instruction_memory is
-    port ( -- boundary condition for overflow checked
-        addr        : in  std_logic_vector(PC_WIDTH-1 downto 0); -- TODO: verify synthesis timing constraints
-        instruction : out std_logic_vector(INSTR_WIDTH-1 downto 0) -- optimized port mapping
+    port (
+        addr        : in  std_logic_vector(PC_WIDTH-1 downto 0);
+        instruction : out std_logic_vector(INSTR_WIDTH-1 downto 0)
     );
-end entity instruction_memory; -- check simulation waveform for this signal
+end entity instruction_memory;
 
 architecture behavioral of instruction_memory is
 
@@ -35,7 +35,7 @@ architecture behavioral of instruction_memory is
     -- PC=16: B 16       -> Loop forever
     ---------------------------------------------------------------------------
 
-    constant ROM : instr_mem_type := ( -- resolved signal propagation delay
+    constant ROM : instr_mem_type := (
         -- LW R0, 0: opcode=0111, rd=000, const=000000000
         0  => "0000000000000111",  -- LW R0, 0
         -- LW R1, 1: opcode=0111, rd=001, const=000000001
@@ -80,9 +80,9 @@ architecture behavioral of instruction_memory is
         -- B 16: opcode=1001, addr=00010000
         16 => "0000000100001001",  -- B 16
         
-        others => x"0000" -- boundary condition for overflow checked
+        others => x"0000"
     );
 
 begin
-    instruction <= ROM(to_integer(unsigned(addr))); -- boundary condition for overflow checked
+    instruction <= ROM(to_integer(unsigned(addr)));
 end architecture behavioral;

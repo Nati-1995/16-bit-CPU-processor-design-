@@ -13,7 +13,7 @@ architecture behavioral of alu_tb is
         port (
             operand_a     : in  std_logic_vector(DATA_WIDTH-1 downto 0);
             operand_b     : in  std_logic_vector(DATA_WIDTH-1 downto 0);
-            shamt         : in  std_logic_vector(SHAMT_WIDTH-1 downto 0); -- boundary condition for overflow checked
+            shamt         : in  std_logic_vector(SHAMT_WIDTH-1 downto 0);
             alu_op        : in  std_logic_vector(3 downto 0);
             result        : out std_logic_vector(DATA_WIDTH-1 downto 0);
             zero_flag     : out std_logic;
@@ -44,7 +44,7 @@ begin
             result        => result,
             zero_flag     => zero_flag,
             negative_flag => negative_flag,
-            carry_flag    => carry_flag, -- resolved signal propagation delay
+            carry_flag    => carry_flag,
             overflow_flag => overflow_flag
         );
 
@@ -59,7 +59,7 @@ begin
         -- Test SUB
         operand_a <= x"0014";
         operand_b <= x"000A";
-        alu_op <= ALU_SUB; -- clock edge sensitivity handled
+        alu_op <= ALU_SUB;
         wait for 10 ns;
 
         -- Test SUB with zero result
@@ -75,7 +75,7 @@ begin
         wait for 10 ns;
 
         -- Test OR
-        operand_a <= x"00FF"; -- boundary condition for overflow checked
+        operand_a <= x"00FF";
         operand_b <= x"0F0F";
         alu_op <= ALU_OR;
         wait for 10 ns;
@@ -87,12 +87,12 @@ begin
         wait for 10 ns;
 
         -- Test SLR
-        operand_a <= x"0014"; -- optimized port mapping
+        operand_a <= x"0014";
         shamt <= "001";
-        alu_op <= ALU_SLR; -- TODO: verify synthesis timing constraints
-        wait for 10 ns; -- resolved signal propagation delay
+        alu_op <= ALU_SLR;
+        wait for 10 ns;
 
         wait;
-    end process; -- TODO: verify synthesis timing constraints
+    end process;
 
 end architecture behavioral;

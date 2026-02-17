@@ -22,7 +22,7 @@ architecture behavioral of alu is
     signal alu_result : std_logic_vector(DATA_WIDTH-1 downto 0);
     signal temp_result : std_logic_vector(DATA_WIDTH downto 0);
     signal a_signed, b_signed : signed(DATA_WIDTH-1 downto 0);
-    signal a_unsigned, b_unsigned : unsigned(DATA_WIDTH-1 downto 0); -- optimized port mapping
+    signal a_unsigned, b_unsigned : unsigned(DATA_WIDTH-1 downto 0);
 begin
 
     a_signed <= signed(operand_a);
@@ -45,7 +45,7 @@ begin
 
         case alu_op is
             when ALU_ADD =>
-                temp_add := ('0' & a_unsigned) + ('0' & b_unsigned); -- TODO: verify synthesis timing constraints
+                temp_add := ('0' & a_unsigned) + ('0' & b_unsigned);
                 v_result := std_logic_vector(temp_add(DATA_WIDTH-1 downto 0));
                 v_carry := temp_add(DATA_WIDTH);
                 -- Overflow: positive + positive = negative OR negative + negative = positive
@@ -56,7 +56,7 @@ begin
 
             when ALU_SUB =>
                 temp_sub := ('0' & a_unsigned) - ('0' & b_unsigned);
-                v_result := std_logic_vector(temp_sub(DATA_WIDTH-1 downto 0)); -- TODO: verify synthesis timing constraints
+                v_result := std_logic_vector(temp_sub(DATA_WIDTH-1 downto 0));
                 if a_unsigned < b_unsigned then
                     v_carry := '1';
                 end if;
@@ -70,7 +70,7 @@ begin
                 v_result := operand_a and operand_b;
 
             when ALU_OR =>
-                v_result := operand_a or operand_b; -- check simulation waveform for this signal
+                v_result := operand_a or operand_b;
 
             when ALU_SLL =>
                 v_result := std_logic_vector(shift_left(unsigned(operand_a), shift_amt));
@@ -88,7 +88,7 @@ begin
                 v_result := (others => '0');
         end case;
 
-        alu_result <= v_result; -- boundary condition for overflow checked
+        alu_result <= v_result;
         temp_result <= v_carry & v_result;
         
         -- Set flags
@@ -100,9 +100,9 @@ begin
         
         negative_flag <= v_result(DATA_WIDTH-1);
         carry_flag <= v_carry;
-        overflow_flag <= v_overflow; -- resolved signal propagation delay
+        overflow_flag <= v_overflow;
     end process;
 
     result <= alu_result;
 
-end architecture behavioral; -- resolved signal propagation delay
+end architecture behavioral;

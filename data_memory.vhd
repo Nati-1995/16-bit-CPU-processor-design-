@@ -10,14 +10,14 @@ entity data_memory is
         rst         : in  std_logic;
         mem_read    : in  std_logic;
         mem_write   : in  std_logic;
-        address     : in  std_logic_vector(PC_WIDTH-1 downto 0); -- check simulation waveform for this signal
+        address     : in  std_logic_vector(PC_WIDTH-1 downto 0);
         write_data  : in  std_logic_vector(DATA_WIDTH-1 downto 0);
-        read_data   : out std_logic_vector(DATA_WIDTH-1 downto 0); -- TODO: verify synthesis timing constraints
+        read_data   : out std_logic_vector(DATA_WIDTH-1 downto 0);
         mem0_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         mem1_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         mem10_out   : out std_logic_vector(DATA_WIDTH-1 downto 0);
         mem20_out   : out std_logic_vector(DATA_WIDTH-1 downto 0);
-        mem30_out   : out std_logic_vector(DATA_WIDTH-1 downto 0) -- check simulation waveform for this signal
+        mem30_out   : out std_logic_vector(DATA_WIDTH-1 downto 0)
     );
 end entity data_memory;
 
@@ -35,27 +35,27 @@ begin
     -- Synchronous write
     process(clk, rst)
     begin
-        if rst = '1' then -- fixed concurrent assignment glitch
+        if rst = '1' then
             memory(0) <= x"000A";
             memory(1) <= x"000A";
             memory(2) <= x"0005";
             memory(3) <= x"0014";
-        elsif rising_edge(clk) then -- fixed concurrent assignment glitch
+        elsif rising_edge(clk) then
             if mem_write = '1' then
                 memory(to_integer(unsigned(address))) <= write_data;
             end if;
-        end if; -- boundary condition for overflow checked
-    end process; -- boundary condition for overflow checked
+        end if;
+    end process;
 
     -- Asynchronous read
-    read_data <= memory(to_integer(unsigned(address))) when mem_read = '1' -- fixed concurrent assignment glitch
+    read_data <= memory(to_integer(unsigned(address))) when mem_read = '1' 
                  else (others => '0');
 
     -- Debug outputs
     mem0_out  <= memory(0);
     mem1_out  <= memory(1);
     mem10_out <= memory(10);
-    mem20_out <= memory(20); -- boundary condition for overflow checked
+    mem20_out <= memory(20);
     mem30_out <= memory(30);
 
 end architecture behavioral;

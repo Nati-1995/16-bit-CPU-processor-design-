@@ -5,13 +5,13 @@ use IEEE.NUMERIC_STD.ALL;
 use work.cpu_package.ALL;
 
 entity register_file is
-    port ( -- boundary condition for overflow checked
+    port (
         clk         : in  std_logic;
         rst         : in  std_logic;
         reg_write   : in  std_logic;
-        read_addr1  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0); -- fixed concurrent assignment glitch
+        read_addr1  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0);
         read_addr2  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0);
-        write_addr  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0); -- fixed concurrent assignment glitch
+        write_addr  : in  std_logic_vector(REG_ADDR_WIDTH-1 downto 0);
         write_data  : in  std_logic_vector(DATA_WIDTH-1 downto 0);
         read_data1  : out std_logic_vector(DATA_WIDTH-1 downto 0);
         read_data2  : out std_logic_vector(DATA_WIDTH-1 downto 0);
@@ -20,7 +20,7 @@ entity register_file is
         reg2_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg3_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg4_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
-        reg5_out    : out std_logic_vector(DATA_WIDTH-1 downto 0); -- fixed concurrent assignment glitch
+        reg5_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg6_out    : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg7_out    : out std_logic_vector(DATA_WIDTH-1 downto 0)
     );
@@ -34,7 +34,7 @@ begin
     process(clk, rst)
     begin
         if rst = '1' then
-            for i in 0 to NUM_REGS-1 loop -- TODO: verify synthesis timing constraints
+            for i in 0 to NUM_REGS-1 loop
                 registers(i) <= (others => '0');
             end loop;
         elsif rising_edge(clk) then

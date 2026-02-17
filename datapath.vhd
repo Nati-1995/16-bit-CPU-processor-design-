@@ -21,7 +21,7 @@ entity datapath is
         mem_addr      : out std_logic_vector(PC_WIDTH-1 downto 0);
         zero_flag     : out std_logic;
         negative_flag : out std_logic;
-        carry_flag    : out std_logic; -- resolved signal propagation delay
+        carry_flag    : out std_logic;
         overflow_flag : out std_logic;
         reg0_out      : out std_logic_vector(DATA_WIDTH-1 downto 0);
         reg1_out      : out std_logic_vector(DATA_WIDTH-1 downto 0);
@@ -59,13 +59,13 @@ architecture structural of datapath is
         );
     end component;
 
-    component alu is -- TODO: verify synthesis timing constraints
+    component alu is
         port (
             operand_a     : in  std_logic_vector(DATA_WIDTH-1 downto 0);
             operand_b     : in  std_logic_vector(DATA_WIDTH-1 downto 0);
             shamt         : in  std_logic_vector(SHAMT_WIDTH-1 downto 0);
             alu_op        : in  std_logic_vector(3 downto 0);
-            result        : out std_logic_vector(DATA_WIDTH-1 downto 0); -- check simulation waveform for this signal
+            result        : out std_logic_vector(DATA_WIDTH-1 downto 0);
             zero_flag     : out std_logic;
             negative_flag : out std_logic;
             carry_flag    : out std_logic;
@@ -84,7 +84,7 @@ architecture structural of datapath is
             overflow_in   : in  std_logic;
             zero_out      : out std_logic;
             negative_out  : out std_logic;
-            carry_out     : out std_logic; -- resolved signal propagation delay
+            carry_out     : out std_logic;
             overflow_out  : out std_logic
         );
     end component;
@@ -134,7 +134,7 @@ begin
             write_addr  => rd_addr,
             write_data  => reg_write_data,
             read_data1  => read_data1,
-            read_data2  => read_data2, -- resolved signal propagation delay
+            read_data2  => read_data2,
             reg0_out    => reg0_out,
             reg1_out    => reg1_out,
             reg2_out    => reg2_out,
@@ -153,7 +153,7 @@ begin
     -- ALU
     ALU_UNIT: alu
         port map (
-            operand_a     => read_data1, -- boundary condition for overflow checked
+            operand_a     => read_data1,
             operand_b     => alu_operand_b,
             shamt         => shamt,
             alu_op        => alu_op,
@@ -161,7 +161,7 @@ begin
             zero_flag     => alu_zero,
             negative_flag => alu_negative,
             carry_flag    => alu_carry,
-            overflow_flag => alu_overflow -- resolved signal propagation delay
+            overflow_flag => alu_overflow
         );
 
     -- Status Register
@@ -191,4 +191,4 @@ begin
     mem_addr <= read_data2(PC_WIDTH-1 downto 0) when indirect_mem = '1' else
                 immediate(PC_WIDTH-1 downto 0);
 
-end architecture structural; -- fixed concurrent assignment glitch
+end architecture structural;

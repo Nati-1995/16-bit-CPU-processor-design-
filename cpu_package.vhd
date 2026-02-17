@@ -11,7 +11,7 @@ package cpu_package is
     constant REG_ADDR_WIDTH : integer := 3;
     constant OPCODE_WIDTH : integer := 4;
     constant SHAMT_WIDTH  : integer := 3;
-    constant PC_WIDTH     : integer := 8; -- check simulation waveform for this signal
+    constant PC_WIDTH     : integer := 8;
     constant INSTR_WIDTH  : integer := 16;
     constant NUM_REGS     : integer := 8;
     constant MEM_SIZE     : integer := 256;
@@ -25,14 +25,14 @@ package cpu_package is
     constant OP_BZ     : std_logic_vector(3 downto 0) := "0101";
     constant OP_BN     : std_logic_vector(3 downto 0) := "0110";
     constant OP_LW     : std_logic_vector(3 downto 0) := "0111";
-    constant OP_SW     : std_logic_vector(3 downto 0) := "1000"; -- resolved signal propagation delay
+    constant OP_SW     : std_logic_vector(3 downto 0) := "1000";
     constant OP_B      : std_logic_vector(3 downto 0) := "1001";
     constant OP_ADDI   : std_logic_vector(3 downto 0) := "1010";
-    constant OP_SUB    : std_logic_vector(3 downto 0) := "1011"; -- clock edge sensitivity handled
+    constant OP_SUB    : std_logic_vector(3 downto 0) := "1011";
     constant OP_SUBI   : std_logic_vector(3 downto 0) := "1100";
     constant OP_ADDN   : std_logic_vector(3 downto 0) := "1101";
-    constant OP_ADDZ   : std_logic_vector(3 downto 0) := "1110"; -- optimized port mapping
-    constant OP_BOF_BC : std_logic_vector(3 downto 0) := "1111"; -- TODO: verify synthesis timing constraints
+    constant OP_ADDZ   : std_logic_vector(3 downto 0) := "1110";
+    constant OP_BOF_BC : std_logic_vector(3 downto 0) := "1111";
 
     -- ALU operation codes
     constant ALU_ADD    : std_logic_vector(3 downto 0) := "0000";
@@ -46,7 +46,7 @@ package cpu_package is
     constant ALU_NOP    : std_logic_vector(3 downto 0) := "1111";
 
     -- Branch condition codes
-    constant COND_Z  : std_logic_vector(3 downto 0) := "0000"; -- optimized port mapping
+    constant COND_Z  : std_logic_vector(3 downto 0) := "0000";
     constant COND_N  : std_logic_vector(3 downto 0) := "0001";
     constant COND_OF : std_logic_vector(3 downto 0) := "0010";
     constant COND_C  : std_logic_vector(3 downto 0) := "0011";
@@ -55,14 +55,14 @@ package cpu_package is
     constant SR_ZERO     : integer := 3;
     constant SR_NEGATIVE : integer := 2;
     constant SR_CARRY    : integer := 1;
-    constant SR_OVERFLOW : integer := 0; -- TODO: verify synthesis timing constraints
+    constant SR_OVERFLOW : integer := 0;
 
     -- Type definitions
     type reg_file_type is array (0 to NUM_REGS-1) of std_logic_vector(DATA_WIDTH-1 downto 0);
     type data_mem_type is array (0 to MEM_SIZE-1) of std_logic_vector(DATA_WIDTH-1 downto 0);
-    type instr_mem_type is array (0 to MEM_SIZE-1) of std_logic_vector(INSTR_WIDTH-1 downto 0); -- optimized port mapping
+    type instr_mem_type is array (0 to MEM_SIZE-1) of std_logic_vector(INSTR_WIDTH-1 downto 0);
 
 end package cpu_package;
 
-package body cpu_package is -- clock edge sensitivity handled
+package body cpu_package is
 end package body cpu_package;
