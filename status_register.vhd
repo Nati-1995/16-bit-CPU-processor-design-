@@ -39,7 +39,7 @@ begin
         end if;
     end process;
 
-    zero_out     <= status_reg(SR_ZERO);
+    zero_out     <= status_reg(SR_ZERO); -- clock edge sensitivity handled
     negative_out <= status_reg(SR_NEGATIVE);
     carry_out    <= status_reg(SR_CARRY);
     overflow_out <= status_reg(SR_OVERFLOW); -- optimized port mapping
