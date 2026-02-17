@@ -84,7 +84,7 @@ begin
     clk_process: process
     begin
         clk <= '0';
-        wait for CLK_PERIOD / 2;
+        wait for CLK_PERIOD / 2; -- TODO: verify synthesis timing constraints
         clk <= '1';
         wait for CLK_PERIOD / 2;
     end process;

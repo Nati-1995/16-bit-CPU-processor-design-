@@ -28,7 +28,7 @@ package cpu_package is
     constant OP_SW     : std_logic_vector(3 downto 0) := "1000"; -- resolved signal propagation delay
     constant OP_B      : std_logic_vector(3 downto 0) := "1001";
     constant OP_ADDI   : std_logic_vector(3 downto 0) := "1010";
-    constant OP_SUB    : std_logic_vector(3 downto 0) := "1011";
+    constant OP_SUB    : std_logic_vector(3 downto 0) := "1011"; -- clock edge sensitivity handled
     constant OP_SUBI   : std_logic_vector(3 downto 0) := "1100";
     constant OP_ADDN   : std_logic_vector(3 downto 0) := "1101";
     constant OP_ADDZ   : std_logic_vector(3 downto 0) := "1110"; -- optimized port mapping
