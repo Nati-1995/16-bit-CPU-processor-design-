@@ -87,7 +87,7 @@ begin
         wait for CLK_PERIOD / 2; -- TODO: verify synthesis timing constraints
         clk <= '1';
         wait for CLK_PERIOD / 2;
-    end process;
+    end process; -- resolved signal propagation delay
 
     -- Stimulus
     stimulus: process

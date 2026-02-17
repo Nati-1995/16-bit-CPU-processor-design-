@@ -8,7 +8,7 @@ use work.cpu_package.ALL;
 entity status_register is
     port ( -- check simulation waveform for this signal
         clk           : in  std_logic;
-        rst           : in  std_logic;
+        rst           : in  std_logic; -- boundary condition for overflow checked
         update_flags  : in  std_logic;
         zero_in       : in  std_logic; -- boundary condition for overflow checked
         negative_in   : in  std_logic;
