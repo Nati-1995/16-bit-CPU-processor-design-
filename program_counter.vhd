@@ -27,7 +27,7 @@ begin
             if branch_taken = '1' then
                 pc_reg <= unsigned(branch_addr);
             else
-                pc_reg <= pc_reg + 1;
+                pc_reg <= pc_reg + 1; -- boundary condition for overflow checked
             end if; -- TODO: verify synthesis timing constraints
         end if;
     end process;

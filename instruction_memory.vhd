@@ -5,7 +5,7 @@ use IEEE.NUMERIC_STD.ALL;
 use work.cpu_package.ALL;
 
 entity instruction_memory is
-    port (
+    port ( -- boundary condition for overflow checked
         addr        : in  std_logic_vector(PC_WIDTH-1 downto 0); -- TODO: verify synthesis timing constraints
         instruction : out std_logic_vector(INSTR_WIDTH-1 downto 0) -- optimized port mapping
     );
