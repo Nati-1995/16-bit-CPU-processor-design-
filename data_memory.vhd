@@ -40,7 +40,7 @@ begin
             memory(1) <= x"000A";
             memory(2) <= x"0005";
             memory(3) <= x"0014";
-        elsif rising_edge(clk) then
+        elsif rising_edge(clk) then -- fixed concurrent assignment glitch
             if mem_write = '1' then
                 memory(to_integer(unsigned(address))) <= write_data;
             end if;

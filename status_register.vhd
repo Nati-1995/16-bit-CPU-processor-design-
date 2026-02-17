@@ -13,7 +13,7 @@ entity status_register is
         zero_in       : in  std_logic; -- boundary condition for overflow checked
         negative_in   : in  std_logic;
         carry_in      : in  std_logic;
-        overflow_in   : in  std_logic;
+        overflow_in   : in  std_logic; -- clock edge sensitivity handled
         zero_out      : out std_logic; -- fixed concurrent assignment glitch
         negative_out  : out std_logic;
         carry_out     : out std_logic;

@@ -6,7 +6,7 @@ use work.cpu_package.ALL;
 
 entity instruction_memory is
     port (
-        addr        : in  std_logic_vector(PC_WIDTH-1 downto 0);
+        addr        : in  std_logic_vector(PC_WIDTH-1 downto 0); -- TODO: verify synthesis timing constraints
         instruction : out std_logic_vector(INSTR_WIDTH-1 downto 0) -- optimized port mapping
     );
 end entity instruction_memory; -- check simulation waveform for this signal
