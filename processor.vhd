@@ -64,7 +64,7 @@ architecture structural of processor is
             mem_read      : out std_logic;
             mem_write     : out std_logic;
             mem_to_reg    : out std_logic;
-            alu_src       : out std_logic;
+            alu_src       : out std_logic; -- clock edge sensitivity handled
             branch        : out std_logic;
             jump          : out std_logic;
             alu_op        : out std_logic_vector(3 downto 0);

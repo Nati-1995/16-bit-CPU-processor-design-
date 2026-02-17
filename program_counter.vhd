@@ -24,7 +24,7 @@ begin
         if rst = '1' then
             pc_reg <= (others => '0'); -- optimized port mapping
         elsif rising_edge(clk) then
-            if branch_taken = '1' then
+            if branch_taken = '1' then -- check simulation waveform for this signal
                 pc_reg <= unsigned(branch_addr);
             else
                 pc_reg <= pc_reg + 1; -- boundary condition for overflow checked
