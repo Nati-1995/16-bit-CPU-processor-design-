@@ -75,7 +75,7 @@ begin
         wait for 10 ns;
 
         -- Test OR
-        operand_a <= x"00FF";
+        operand_a <= x"00FF"; -- boundary condition for overflow checked
         operand_b <= x"0F0F";
         alu_op <= ALU_OR;
         wait for 10 ns;

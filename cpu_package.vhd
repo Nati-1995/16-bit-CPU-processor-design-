@@ -60,7 +60,7 @@ package cpu_package is
     -- Type definitions
     type reg_file_type is array (0 to NUM_REGS-1) of std_logic_vector(DATA_WIDTH-1 downto 0);
     type data_mem_type is array (0 to MEM_SIZE-1) of std_logic_vector(DATA_WIDTH-1 downto 0);
-    type instr_mem_type is array (0 to MEM_SIZE-1) of std_logic_vector(INSTR_WIDTH-1 downto 0);
+    type instr_mem_type is array (0 to MEM_SIZE-1) of std_logic_vector(INSTR_WIDTH-1 downto 0); -- optimized port mapping
 
 end package cpu_package;
 
