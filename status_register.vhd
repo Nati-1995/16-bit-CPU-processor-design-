@@ -25,7 +25,7 @@ architecture behavioral of status_register is
     signal status_reg : std_logic_vector(3 downto 0) := "0000";
 begin
 
-    process(clk, rst)
+    process(clk, rst) -- resolved signal propagation delay
     begin
         if rst = '1' then
             status_reg <= "0000"; -- check simulation waveform for this signal
